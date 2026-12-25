@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SWE 47 C — Interactive Magazine Controller
+   SWE 47 C — Mobile Magazine Controller
    ========================================================================== */
 
 (function () {
@@ -8,13 +8,17 @@
   const prefersReducedMotion = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. Theme Persistence (Light default, Stitch Dark palette) ---------- */
+  /* ---------- 1. Theme Persistence (Light / Stitch Dark) ---------- */
   const THEME_KEY = 'swe47c-theme';
   const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   function applyTheme(theme) {
     const isDark = theme === 'dark';
     root.classList.toggle('dark', isDark);
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#050E11' : '#0B253A');
+    }
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(isDark));
       btn.setAttribute('title', isDark ? 'Switch to Light Edition' : 'Switch to Dark Edition');
@@ -27,16 +31,13 @@
     });
   }
 
-  // Sync UI state with the pre-paint theme class set in <head>
   let initialTheme = root.classList.contains('dark') ? 'dark' : 'light';
   try {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'dark' || saved === 'light') {
       initialTheme = saved;
     }
-  } catch (_) {
-    // Ignore storage errors in restricted contexts
-  }
+  } catch (_) {}
   applyTheme(initialTheme);
 
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
@@ -49,42 +50,13 @@
     });
   });
 
-  /* ---------- 2. Mobile Navigation Drawer ---------- */
-  const menuBtn = document.querySelector('[data-menu-toggle]');
-  const mobileNav = document.getElementById('mobile-nav');
-  if (menuBtn && mobileNav) {
-    function setMobileMenuOpen(isOpen) {
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      mobileNav.hidden = !isOpen;
-    }
-
-    menuBtn.addEventListener('click', () => {
-      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
-      setMobileMenuOpen(!expanded);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileNav.hidden) {
-        setMobileMenuOpen(false);
-        menuBtn.focus();
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 768 && !mobileNav.hidden) {
-        setMobileMenuOpen(false);
-      }
-    });
-  }
-
-  /* ---------- 3. Cover Background Video Autoplay Helper ---------- */
+  /* ---------- 2. Cover Background Video Autoplay Helper ---------- */
   const bgVideo = document.getElementById('cover-bg-video');
   if (bgVideo) {
     bgVideo.muted = true;
     const playPromise = bgVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Fallback: retry playback on first user interaction if browser blocked autoplay
         const resume = () => {
           bgVideo.play().catch(() => {});
           document.removeEventListener('pointerdown', resume);
@@ -94,7 +66,7 @@
     }
   }
 
-  /* ---------- 4. Famous Dialogs Carousel (Dashboard) ---------- */
+  /* ---------- 3. Famous Dialogs Auto-Repeater + Touch Swipe (Dashboard) ---------- */
   const quoteCard = document.getElementById('famous-quote-card');
   if (quoteCard) {
     const FAMOUS_DIALOGS = [
@@ -127,6 +99,8 @@
     let currentIndex = 0;
     let fadeTimer = null;
     let autoTimer = null;
+    let touchStartX = 0;
+    let didSwipe = false;
 
     function showQuote(index) {
       currentIndex = (index + FAMOUS_DIALOGS.length) % FAMOUS_DIALOGS.length;
@@ -155,13 +129,31 @@
       autoTimer = setInterval(() => stepQuote(1), 6000);
     }
 
+    quoteCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      didSwipe = false;
+    }, { passive: true });
+
+    quoteCard.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 36) {
+        didSwipe = true;
+        stepQuote(dx < 0 ? 1 : -1);
+        restartAutoRotate();
+      }
+    }, { passive: true });
+
     quoteCard.addEventListener('click', () => {
+      if (didSwipe) {
+        didSwipe = false;
+        return;
+      }
       stepQuote(1);
       restartAutoRotate();
     });
 
     quoteCard.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         stepQuote(1);
         restartAutoRotate();
@@ -169,17 +161,13 @@
         e.preventDefault();
         stepQuote(-1);
         restartAutoRotate();
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        stepQuote(1);
-        restartAutoRotate();
       }
     });
 
     restartAutoRotate();
   }
 
-  /* ---------- 5. Achievements Category Filter ---------- */
+  /* ---------- 4. Achievements Mobile Filter Chips ---------- */
   const filterBar = document.querySelector('[data-achievement-filters]');
   const achievementsGrid = document.getElementById('achievements-grid');
   if (filterBar && achievementsGrid) {
@@ -195,7 +183,6 @@
           b.setAttribute('aria-pressed', String(active));
         });
 
-        achievementsGrid.classList.toggle('is-filtered', selected !== 'all');
         storyCards.forEach((card) => {
           const matches = selected === 'all' || card.dataset.category === selected;
           card.hidden = !matches;
@@ -204,7 +191,7 @@
     });
   }
 
-  /* ---------- 6. Topper Results Term Switcher ---------- */
+  /* ---------- 5. Topper Results Segmented Term Switcher ---------- */
   const termTabs = Array.from(document.querySelectorAll('[data-term-tab]'));
   if (termTabs.length > 0) {
     const finalGrid = document.getElementById('term-final');
@@ -242,7 +229,7 @@
     });
   }
 
-  /* ---------- 7. Photo Lightbox Modal ---------- */
+  /* ---------- 6. Mobile Photo Lightbox (Tap or Swipe Down to Close) ---------- */
   const zoomTriggers = document.querySelectorAll('[data-lightbox-src]');
   if (zoomTriggers.length > 0) {
     const lightbox = document.createElement('div');
@@ -271,6 +258,7 @@
     const lbClose = lightbox.querySelector('.lightbox__close');
     let lastFocused = null;
     let closeTimer = null;
+    let touchStartY = 0;
 
     function openLightbox(src, alt, caption) {
       clearTimeout(closeTimer);
@@ -280,7 +268,6 @@
       lbCaption.textContent = caption || alt || '';
       lightbox.hidden = false;
       lightbox.setAttribute('aria-hidden', 'false');
-      // Force layout before adding class so opacity transition animates cleanly
       void lightbox.offsetWidth;
       lightbox.classList.add('is-open');
       document.body.style.overflow = 'hidden';
@@ -324,6 +311,14 @@
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      if (e.changedTouches[0].clientY - touchStartY > 70) {
+        closeLightbox();
+      }
+    }, { passive: true });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
         closeLightbox();

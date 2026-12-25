@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Page II · Beyond the Classroom — Landmark Achievements from SWE 47 C.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B253A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Landmark Achievements from SWE 47 C.">
   <title>Achievements — SWE 47 C</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,226 +15,208 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="phone-app">
+    <!-- Compact Mobile Top Bar -->
+    <header class="mobile-topbar">
+      <div class="brand-lockup">
+        <a href="index.html" class="brand-logo">SWE 47 C</a>
+        <span class="brand-sub">Section C</span>
+      </div>
 
-  <div class="page-shell">
-    <!-- Sticky Editorial Masthead -->
-    <header class="masthead">
-      <div class="container masthead__inner">
-        <div class="masthead__brand">
-          <a href="index.html" class="masthead__logo">SWE 47 C</a>
-          <span class="masthead__sub">Section C</span>
-        </div>
+      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" title="Switch to Dark Edition" aria-label="Toggle color theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </header>
 
-        <div class="masthead__controls">
-          <nav aria-label="Magazine Pages" class="masthead__nav">
-            <a href="index.html" class="nav-link">Dashboard</a>
-            <a href="achievements.html" aria-current="page" class="nav-link">Achievements</a>
-            <a href="topper-results.html" class="nav-link">Topper Results</a>
-          </nav>
+    <main id="main-content" class="mobile-main mobile-main--achievements">
+      <div class="page-head">
+        <h1 class="page-title">Landmark Achievements</h1>
 
-          <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" title="Switch to Dark Edition" aria-label="Toggle color theme">
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="icon-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </button>
-
-          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="3" y1="7" x2="21" y2="7"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="17" x2="21" y2="17"></line>
-            </svg>
-          </button>
+        <div class="chip-strip" role="group" aria-label="Filter achievement stories" data-achievement-filters>
+          <button type="button" class="chip-btn is-active" data-filter="all" aria-pressed="true">All Stories</button>
+          <button type="button" class="chip-btn" data-filter="competitions" aria-pressed="false">Competitions</button>
+          <button type="button" class="chip-btn" data-filter="community" aria-pressed="false">Community</button>
+          <button type="button" class="chip-btn" data-filter="ai" aria-pressed="false">AI Systems</button>
         </div>
       </div>
 
-      <nav id="mobile-nav" hidden aria-label="Mobile Magazine Pages" class="mobile-nav">
-        <a href="index.html" class="nav-link">Dashboard</a>
-        <a href="achievements.html" aria-current="page" class="nav-link">Achievements</a>
-        <a href="topper-results.html" class="nav-link">Topper Results</a>
-      </nav>
-    </header>
-
-    <main id="main-content" class="main-achievements">
-      <section class="container editorial-section">
-        <div class="section-header section-header--split">
-          <div class="section-header__titles">
-            <h1 class="display-md">Landmark Achievements</h1>
+      <section id="achievements-grid" class="story-feed" aria-label="Achievement Stories">
+        <!-- Story 1: AI Dev Fest 2026 -->
+        <article class="mobile-card" data-category="competitions">
+          <div class="media-frame media-frame--4-3"
+               data-lightbox-src="assets/images/achievement-hackathon.png"
+               data-lightbox-alt="First-ever hackathon team holding AI Dev Fest 2026 participant badges"
+               data-lightbox-caption="AI Dev Fest 2026 — Sadi Mahmud Nahin, Toufia Khan &amp; Team Hermes (11th / 121 Teams)">
+            <img src="assets/images/achievement-hackathon.png" alt="First-ever hackathon team holding AI Dev Fest 2026 participant badges" class="img-cover">
+            <span class="media-zoom-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
           </div>
 
-          <div class="segmented-control" role="group" aria-label="Filter achievement stories" data-achievement-filters>
-            <button type="button" class="segmented-btn is-active" data-filter="all" aria-pressed="true">All Stories</button>
-            <button type="button" class="segmented-btn" data-filter="competitions" aria-pressed="false">Competitions</button>
-            <button type="button" class="segmented-btn" data-filter="community" aria-pressed="false">Community</button>
-            <button type="button" class="segmented-btn" data-filter="ai" aria-pressed="false">AI Systems</button>
+          <div class="meta-row">
+            <span class="badge-status" role="status">AI Dev Fest 2026 · First Hackathon</span>
+            <span class="mono-sm text-muted">11th / 121</span>
           </div>
-        </div>
 
-        <div id="achievements-grid" class="achievements-grid">
-          <!-- Lead Feature Story (7 columns) -->
-          <article class="story-lead editorial-card" data-category="competitions">
-            <div class="media-frame media-frame--16-9"
-                 data-lightbox-src="assets/images/achievement-hackathon.png"
-                 data-lightbox-alt="First-ever hackathon team holding AI Dev Fest 2026 participant badges"
-                 data-lightbox-caption="AI Dev Fest 2026 — Sadi Mahmud Nahin, Toufia Khan &amp; Team Hermes (11th / 121 Teams)">
-              <img src="assets/images/achievement-hackathon.png" alt="First-ever hackathon team holding AI Dev Fest 2026 participant badges" class="img-cover">
-              <span class="media-zoom-hint" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  <line x1="11" y1="8" x2="11" y2="14"></line>
-                  <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-              </span>
-            </div>
+          <h2 class="card-title card-title--lead">
+            Sneak Peek Into Our First-Ever Hackathon: 5 AM on localhost:500 &amp; 11th Out of 121
+          </h2>
 
-            <div class="meta-row">
-              <span class="badge-status" role="status">AI Dev Fest 2026 · First Hackathon</span>
-              <span class="mono-sm text-muted">11th / 121 Teams</span>
-            </div>
-
-            <h2 class="headline-lg">
-              Sneak Peek Into Our First-Ever Hackathon: 5 AM on localhost:500 &amp; 11th Out of 121
-            </h2>
-
-            <div class="story-body">
-              <p class="body-lg">
-                Sadi Mahmud Nahin came up with the idea, I handled the research and built the AI service, and Toufia Khan built the frontend and backend—and somehow we survived. The food was the best part, photoshoots were unhinged (Pinterest inspo, obviously, and we teamed up to force Nahin into every cringe picture with no regrets), and we laughed so hard all day we almost forgot that very embarrassing interaction with the judges.
-              </p>
-              <p class="body-md">
-                Also I fell in love with Toufia while staying awake till 5 AM trying to figure out why the frontend wouldn't connect to the AI when we were literally on localhost:500 xd, and discovering how genuinely funny she actually is. I need more days like this please T__T
-              </p>
-            </div>
-
-            <footer class="card-footer">
-              <span class="card-byline">Sadi Mahmud Nahin · Toufia Khan · Team Hermes</span>
-              <span class="mono-sm text-primary">11th / 121 Teams</span>
-            </footer>
-          </article>
-
-          <!-- Secondary Achievement Stories (5 columns) -->
-          <div class="stories-rail">
-            <article class="editorial-card" data-category="competitions">
-              <div class="media-frame media-frame--4-3 media-frame--dark"
-                   data-lightbox-src="assets/images/achievement-nasa.png"
-                   data-lightbox-alt="NASA App Challenge 2026 Team Delta Detective poster featuring Saif Adil Khan and teammates"
-                   data-lightbox-caption="NASA Space Apps Challenge 2026 — Team Delta Detective Regional Selection (Saif Adil Khan &amp; Teammates)">
-                <img src="assets/images/achievement-nasa.png" alt="NASA App Challenge 2026 Team Delta Detective poster featuring Saif Adil Khan and teammates" class="img-contain">
-                <span class="media-zoom-hint" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                  </svg>
-                </span>
-              </div>
-
-              <header class="story-header">
-                <span class="label-kicker">NASA Space Apps Challenge 2026</span>
-                <h3 class="headline-md">Team Delta Detective · Regional Selection</h3>
-              </header>
-
-              <p class="body-md">
-                Saif Adil Khan and Team Delta Detective represented Section C in the NASA App Challenge 2026, earning selection at the regional stage with an Earth-observation solution built to innovate, collaborate, and create real-world impact.
-              </p>
-
-              <footer class="card-footer">
-                <span class="mono-sm text-muted">Saif Adil Khan · 2026</span>
-                <span class="label-sm text-primary">Regional Selected</span>
-              </footer>
-            </article>
-
-            <article class="editorial-card" data-category="community">
-              <div class="media-frame media-frame--16-9"
-                   data-lightbox-src="assets/images/achievement-community.png"
-                   data-lightbox-alt="Speakers, organizers, and participants holding Linux Advanced for SysAdmin book at the event"
-                   data-lightbox-caption="Community &amp; Club Showcase — Speakers, organizers, volunteers, and participants celebrating together">
-                <img src="assets/images/achievement-community.png" alt="Speakers, organizers, and participants holding Linux Advanced for SysAdmin book at the event" class="img-cover">
-                <span class="media-zoom-hint" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                  </svg>
-                </span>
-              </div>
-
-              <header class="story-header">
-                <span class="label-kicker">Community &amp; Club Showcase</span>
-                <h3 class="headline-md">Together, We Built Something Extraordinary</h3>
-              </header>
-
-              <p class="body-md">
-                An incredible journey of innovation, learning, collaboration, and unforgettable memories! Heartfelt gratitude to our respected speakers, guests, sponsors, and club partners, plus the organizers, executive members, volunteers, and every participant whose enthusiasm made this event a remarkable success. See you at the next edition!
-              </p>
-
-              <footer class="card-footer">
-                <span class="mono-sm text-muted">Speakers · Organizers · Volunteers</span>
-                <span class="label-sm text-primary">Next Edition Soon</span>
-              </footer>
-            </article>
-
-            <article class="editorial-card" data-category="ai">
-              <div class="media-frame media-frame--4-3"
-                   data-lightbox-src="assets/images/achievement-noman-ai.png"
-                   data-lightbox-alt="Noman standing in a white dress shirt, working on an AI missile system"
-                   data-lightbox-caption="AI &amp; Autonomous Systems — Noman (Section C) building an AI-powered missile system">
-                <img src="assets/images/achievement-noman-ai.png" alt="Noman standing in a white dress shirt, working on an AI missile system" class="img-cover-top">
-                <span class="media-zoom-hint" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                  </svg>
-                </span>
-              </div>
-
-              <header class="story-header">
-                <span class="label-kicker">AI &amp; Autonomous Systems</span>
-                <h3 class="headline-md">Noman · AI Missile System</h3>
-              </header>
-
-              <p class="body-md">
-                Noman from Section C is working to build an AI-powered missile system, exploring autonomous guidance, target tracking, and real-time decision logic.
-              </p>
-
-              <footer class="card-footer">
-                <span class="mono-sm text-muted">Noman · Section C</span>
-                <span class="label-sm text-primary">AI Systems</span>
-              </footer>
-            </article>
+          <div class="card-body">
+            <p class="body-text">
+              Sadi Mahmud Nahin came up with the idea, I handled the research and built the AI service, and Toufia Khan built the frontend and backend—and somehow we survived. The food was the best part, photoshoots were unhinged (Pinterest inspo, obviously, and we teamed up to force Nahin into every cringe picture with no regrets), and we laughed so hard all day we almost forgot that very embarrassing interaction with the judges.
+            </p>
+            <p class="body-text">
+              Also I fell in love with Toufia while staying awake till 5 AM trying to figure out why the frontend wouldn't connect to the AI when we were literally on localhost:500 xd, and discovering how genuinely funny she actually is. I need more days like this please T__T
+            </p>
           </div>
-        </div>
+
+          <footer class="card-footer">
+            <span class="card-byline">Sadi Mahmud Nahin · Toufia Khan · Team Hermes</span>
+            <span class="mono-sm text-primary">11th / 121 Teams</span>
+          </footer>
+        </article>
+
+        <!-- Story 2: NASA Space Apps Challenge 2026 -->
+        <article class="mobile-card" data-category="competitions">
+          <div class="media-frame media-frame--3-4 media-frame--dark"
+               data-lightbox-src="assets/images/achievement-nasa.png"
+               data-lightbox-alt="NASA App Challenge 2026 Team Delta Detective poster featuring Saif Adil Khan and teammates"
+               data-lightbox-caption="NASA Space Apps Challenge 2026 — Team Delta Detective Regional Selection (Saif Adil Khan &amp; Teammates)">
+            <img src="assets/images/achievement-nasa.png" alt="NASA App Challenge 2026 Team Delta Detective poster featuring Saif Adil Khan and teammates" class="img-cover">
+            <span class="media-zoom-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
+          </div>
+
+          <header class="card-header">
+            <span class="card-kicker">NASA Space Apps Challenge 2026</span>
+            <h2 class="card-title">Team Delta Detective · Regional Selection</h2>
+          </header>
+
+          <p class="body-text">
+            Saif Adil Khan and Team Delta Detective represented Section C in the NASA App Challenge 2026, earning selection at the regional stage with an Earth-observation solution built to innovate, collaborate, and create real-world impact.
+          </p>
+
+          <footer class="card-footer">
+            <span class="mono-sm text-muted">Saif Adil Khan · 2026</span>
+            <span class="label-sm text-primary">Regional Selected</span>
+          </footer>
+        </article>
+
+        <!-- Story 3: Community & Club Showcase -->
+        <article class="mobile-card" data-category="community">
+          <div class="media-frame media-frame--4-3"
+               data-lightbox-src="assets/images/achievement-community.png"
+               data-lightbox-alt="Speakers, organizers, and participants holding Linux Advanced for SysAdmin book at the event"
+               data-lightbox-caption="Community &amp; Club Showcase — Speakers, organizers, volunteers, and participants celebrating together">
+            <img src="assets/images/achievement-community.png" alt="Speakers, organizers, and participants holding Linux Advanced for SysAdmin book at the event" class="img-cover">
+            <span class="media-zoom-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
+          </div>
+
+          <header class="card-header">
+            <span class="card-kicker">Community &amp; Club Showcase</span>
+            <h2 class="card-title">Together, We Built Something Extraordinary</h2>
+          </header>
+
+          <p class="body-text">
+            An incredible journey of innovation, learning, collaboration, and unforgettable memories! Heartfelt gratitude to our respected speakers, guests, sponsors, and club partners, plus the organizers, executive members, volunteers, and every participant whose enthusiasm made this event a remarkable success. See you at the next edition!
+          </p>
+
+          <footer class="card-footer">
+            <span class="mono-sm text-muted">Speakers · Organizers · Volunteers</span>
+            <span class="label-sm text-primary">Next Edition Soon</span>
+          </footer>
+        </article>
+
+        <!-- Story 4: Noman AI Missile System -->
+        <article class="mobile-card" data-category="ai">
+          <div class="media-frame media-frame--4-3"
+               data-lightbox-src="assets/images/achievement-noman-ai.png"
+               data-lightbox-alt="Noman standing in a white dress shirt, working on an AI missile system"
+               data-lightbox-caption="AI &amp; Autonomous Systems — Noman (Section C) building an AI-powered missile system">
+            <img src="assets/images/achievement-noman-ai.png" alt="Noman standing in a white dress shirt, working on an AI missile system" class="img-cover-top">
+            <span class="media-zoom-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
+          </div>
+
+          <header class="card-header">
+            <span class="card-kicker">AI &amp; Autonomous Systems</span>
+            <h2 class="card-title">Noman · AI Missile System</h2>
+          </header>
+
+          <p class="body-text">
+            Noman from Section C is working to build an AI-powered missile system, exploring autonomous guidance, target tracking, and real-time decision logic.
+          </p>
+
+          <footer class="card-footer">
+            <span class="mono-sm text-muted">Noman · Section C</span>
+            <span class="label-sm text-primary">AI Systems</span>
+          </footer>
+        </article>
       </section>
     </main>
 
-    <!-- Editorial Colophon Footer -->
-    <footer class="colophon">
-      <div class="container colophon__inner">
-        <div class="colophon__brand">
-          <span class="colophon__title">SWE 47 C</span>
-          <span class="colophon__subtitle">Section C · Editorial Keepsake</span>
-        </div>
-      </div>
-    </footer>
+    <!-- Native Bottom Tab Bar -->
+    <nav class="bottom-tabs" aria-label="Magazine Navigation">
+      <a href="index.html" class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="achievements.html" aria-current="page" class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="6"></circle>
+          <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+        </svg>
+        <span>Achievements</span>
+      </a>
+      <a href="topper-results.html" class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>Toppers</span>
+      </a>
+    </nav>
   </div>
 
   <script src="js/main.js"></script>
 </body>
 </html>
-
