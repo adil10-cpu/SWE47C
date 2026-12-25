@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SWE 47 C — Section C Class of '26 Editorial Keepsake honoring landmark student achievements and academic topper results.">
+  <title>Dashboard — SWE 47 C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('swe47c-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-cover">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Looping Background Video Across the Whole Dashboard -->
+  <div aria-hidden="true" class="cover-backdrop">
+    <video id="cover-bg-video" class="cover-backdrop__video" src="assets/media/cccccc.mp4" poster="assets/images/hero-campus.jpg" autoplay loop muted playsinline preload="auto"></video>
+    <div class="cover-backdrop__scrim"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Sticky Editorial Masthead -->
+    <header class="masthead">
+      <div class="container masthead__inner">
+        <div class="masthead__brand">
+          <a href="index.html" class="masthead__logo">SWE 47 C</a>
+        </div>
+
+        <div class="masthead__controls">
+          <nav aria-label="Magazine Pages" class="masthead__nav">
+            <a href="index.html" aria-current="page" class="nav-link">Dashboard</a>
+            <a href="achievements.html" class="nav-link">Achievements</a>
+            <a href="topper-results.html" class="nav-link">Topper Results</a>
+          </nav>
+
+          <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" title="Switch to Dark Edition" aria-label="Toggle color theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" hidden aria-label="Mobile Magazine Pages" class="mobile-nav">
+        <a href="index.html" aria-current="page" class="nav-link">Dashboard</a>
+        <a href="achievements.html" class="nav-link">Achievements</a>
+        <a href="topper-results.html" class="nav-link">Topper Results</a>
+      </nav>
+    </header>
+
+    <!-- Cinematic Magazine Cover Hero -->
+    <main id="main-content" class="cover-main">
+      <section class="cover-hero">
+        <div class="container">
+          <div class="cover-grid">
+            <div class="cover-copy">
+              <div class="issue-tag" role="status" aria-label="Spring 2026 Issue">
+                <span class="issue-dot" aria-hidden="true"></span>
+              </div>
+
+              <h1 class="display-lg">Portraits of a Defining Year</h1>
+
+              <p class="cover-lead">
+                An editorial keepsake for SWE 47 C—honoring landmark student achievements and academic topper results.
+              </p>
+
+              <div class="cta-row">
+                <a href="topper-results.html" class="btn btn-primary">
+                  <span>View Topper Results</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+
+                <a href="achievements.html" class="btn btn-secondary">
+                  <span>Explore Achievements</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Famous Dialogs from SWE-47 (Section C) -->
+            <aside class="quote-aside" aria-label="Famous Dialogs from SWE-47 Section C">
+              <blockquote id="famous-quote-card" class="quote-card" tabindex="0" title="Click for next dialog">
+                <div id="quote-body" class="quote-body" aria-live="polite">
+                  <p id="quote-text" class="quote-text">
+                    “Ghum dilam asha kori sokale uthe dekhbo online class”
+                  </p>
+                  <footer id="quote-author" class="quote-author">
+                    — @MD_T_H_Tamim
+                  </footer>
+                </div>
+              </blockquote>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
