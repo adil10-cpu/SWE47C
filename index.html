@@ -16,14 +16,8 @@
 </head>
 <body class="page-cover">
   <div class="phone-app">
-    <!-- Looping Background Video Across the Whole Phone Cover -->
-    <div aria-hidden="true" class="cover-backdrop">
-      <video id="cover-bg-video" class="cover-backdrop__video" src="assets/media/cccccc.mp4" poster="assets/images/hero-campus.jpg" autoplay loop muted playsinline preload="auto"></video>
-      <div class="cover-backdrop__scrim"></div>
-    </div>
-
     <!-- Compact Mobile Top Bar -->
-    <header class="mobile-topbar mobile-topbar--cover">
+    <header class="mobile-topbar">
       <div class="brand-lockup">
         <a href="index.html" class="brand-logo">SWE 47 C</a>
       </div>
@@ -48,24 +42,33 @@
 
     <!-- Phone Magazine Cover Content -->
     <main id="main-content" class="cover-main">
-      <!-- Floating Famous Dialogs (No Box, Tap or Swipe, Auto-Repeating) -->
-      <blockquote id="famous-quote-card" class="quote-block" tabindex="0" aria-label="Famous dialogs from SWE-47 Section C" title="Tap or swipe for next dialog">
-        <div id="quote-body" class="quote-body" aria-live="polite">
-          <p id="quote-text" class="quote-text">
-            “Ghum dilam asha kori sokale uthe dekhbo online class”
-          </p>
-          <footer id="quote-author" class="quote-author">
-            — @MD_T_H_Tamim
-          </footer>
-        </div>
-      </blockquote>
+      <!-- Full 16:9 Uncropped Video Stage (Shows 100% of 1920x1080 Video) -->
+      <div class="cover-video-stage">
+        <video id="cover-bg-video" class="cover-video-stage__video" src="assets/media/cccccc.mp4" poster="assets/images/hero-campus.jpg" autoplay loop muted playsinline preload="auto"></video>
+        <div aria-hidden="true" class="cover-video-stage__fade"></div>
+      </div>
 
-      <section class="cover-copy">
-        <span class="issue-dot" role="status" aria-label="Active Issue"></span>
-        <h1 class="cover-title">Portraits of a Defining Year</h1>
-        <p class="cover-lead">
-          An editorial keepsake for SWE 47 C—honoring landmark student achievements and academic topper results.
-        </p>
+      <!-- Cover Typography, Floating Dialog & CTAs -->
+      <div class="cover-content">
+        <section class="cover-copy">
+          <span class="issue-dot" role="status" aria-label="Active Issue"></span>
+          <h1 class="cover-title">Portraits of a Defining Year</h1>
+          <p class="cover-lead">
+            An editorial keepsake for SWE 47 C—honoring landmark student achievements and academic topper results.
+          </p>
+        </section>
+
+        <!-- Floating Famous Dialogs (No Box, Tap or Swipe, Auto-Repeating) -->
+        <blockquote id="famous-quote-card" class="quote-block" tabindex="0" aria-label="Famous dialogs from SWE-47 Section C" title="Tap or swipe for next dialog">
+          <div id="quote-body" class="quote-body" aria-live="polite">
+            <p id="quote-text" class="quote-text">
+              “Ghum dilam asha kori sokale uthe dekhbo online class”
+            </p>
+            <footer id="quote-author" class="quote-author">
+              — @MD_T_H_Tamim
+            </footer>
+          </div>
+        </blockquote>
 
         <div class="cta-stack">
           <a href="topper-results.html" class="btn btn-primary">
@@ -79,7 +82,7 @@
             <span>Explore Achievements</span>
           </a>
         </div>
-      </section>
+      </div>
     </main>
 
     <!-- Native Bottom Tab Bar -->

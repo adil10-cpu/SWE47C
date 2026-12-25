@@ -318,56 +318,51 @@ body.page-cover .phone-app {
 }
 
 /* ==========================================================================
-   Page I: Dashboard Phone Cover (Full-Screen Looping Video)
+   Page I: Dashboard Phone Cover (Full 16:9 Uncropped Video Stage)
    ========================================================================== */
-.cover-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: var(--masthead-solid);
-}
-
-.cover-backdrop__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.cover-backdrop__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(11, 37, 58, 0.52) 0%,
-    rgba(11, 37, 58, 0.68) 45%,
-    rgba(8, 21, 25, 0.9) 100%
-  );
-  transition: background var(--dur-enter) var(--ease-enter);
-}
-
-html.dark .cover-backdrop__scrim {
-  background: linear-gradient(
-    180deg,
-    rgba(5, 14, 17, 0.62) 0%,
-    rgba(5, 14, 17, 0.78) 45%,
-    rgba(5, 14, 17, 0.95) 100%
-  );
-}
-
 .cover-main {
   position: relative;
   z-index: 10;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 24px var(--pad-x) calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom));
-  gap: 28px;
+  background: radial-gradient(circle at 80% 35%, rgba(11, 110, 79, 0.2), transparent 55%), var(--masthead-solid);
+  padding-bottom: calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom));
+}
+
+.cover-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #050E11;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cover-video-stage__video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cover-video-stage__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(11, 37, 58, 0) 0%, var(--masthead-solid) 100%);
+  pointer-events: none;
+}
+
+.cover-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px var(--pad-x) 4px;
 }
 
 /* Floating Dialog (No Box, Auto-Repeating & Swipe/Tap) */
@@ -375,7 +370,7 @@ html.dark .cover-backdrop__scrim {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   user-select: none;
   touch-action: pan-y;
@@ -384,9 +379,9 @@ html.dark .cover-backdrop__scrim {
 .quote-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 92px;
-  justify-content: flex-end;
+  gap: 6px;
+  min-height: 78px;
+  justify-content: center;
   transition: opacity 200ms ease, transform 200ms ease;
 }
 
@@ -399,13 +394,12 @@ html.dark .cover-backdrop__scrim {
   margin: 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 22px;
-  line-height: 29px;
-  letter-spacing: -0.25px;
+  font-size: 20px;
+  line-height: 27px;
+  letter-spacing: -0.2px;
   font-weight: 600;
   color: var(--masthead-fg);
   text-wrap: pretty;
-  text-shadow: 0 2px 14px rgba(5, 14, 17, 0.55);
 }
 
 .quote-author {
@@ -419,7 +413,7 @@ html.dark .cover-backdrop__scrim {
 .cover-copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .issue-dot {
@@ -441,9 +435,9 @@ html.dark .cover-backdrop__scrim {
 .cover-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 34px;
-  line-height: 39px;
-  letter-spacing: -0.6px;
+  font-size: 30px;
+  line-height: 35px;
+  letter-spacing: -0.5px;
   font-weight: 700;
   color: var(--masthead-fg);
   text-wrap: balance;
@@ -451,9 +445,9 @@ html.dark .cover-backdrop__scrim {
 
 .cover-lead {
   margin: 0;
-  font-size: 15px;
-  line-height: 23px;
-  color: rgba(234, 244, 248, 0.88);
+  font-size: 14.5px;
+  line-height: 22px;
+  color: rgba(234, 244, 248, 0.86);
   text-wrap: pretty;
 }
 
@@ -461,7 +455,6 @@ html.dark .cover-backdrop__scrim {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 4px;
 }
 
 .btn {
