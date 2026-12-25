@@ -632,6 +632,8 @@ body.page-cover .phone-app {
   background-color: var(--surface-container-lowest);
   border: 1px solid var(--outline-variant);
   box-shadow: var(--card-shadow);
+  content-visibility: auto;
+  contain-intrinsic-size: 480px;
 }
 
 .media-frame {

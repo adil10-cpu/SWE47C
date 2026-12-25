@@ -72,7 +72,11 @@ try {
         $ext = $fileInfo.Extension.ToLowerInvariant()
         $response.ContentType = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { 'application/octet-stream' }
         $response.AddHeader('Accept-Ranges', 'bytes')
-        $response.AddHeader('Cache-Control', 'no-cache')
+        if ($ext -in @('.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.mp4', '.webm', '.woff2')) {
+          $response.AddHeader('Cache-Control', 'public, max-age=86400')
+        } else {
+          $response.AddHeader('Cache-Control', 'no-cache')
+        }
 
         $start = [int64]0
         $end = $fileLen - 1
